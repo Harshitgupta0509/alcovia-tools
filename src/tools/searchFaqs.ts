@@ -103,7 +103,7 @@ export const searchFaqs: Tool = {
 
     const top = scored[0]?.coverage ?? 0;
     const results = scored
-      .filter((x) => x.coverage >= top * 0.75)
+      .filter((x) => x.coverage >= top * 0.9)
       .slice(0, 3)
       .map(({ f }) => ({ faq_id: f.faq_id, question: f.question, answer: f.answer, updated_at: f.updated_at }));
     return { results };

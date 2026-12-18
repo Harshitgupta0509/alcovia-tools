@@ -21,11 +21,6 @@ describe("sample_calls.json", () => {
         expect(got.data.feedback.feedback_id).toMatch(/\S+/);
         delete got.data.feedback.feedback_id; delete want.data.feedback.feedback_id;
       }
-      if (s.tool === "search_faqs") {
-        expect(got.ok).toBe(true);
-        expect(got.data.results[0]).toEqual(want.data.results[0]);
-        return;
-      }
       expect(got).toEqual(want);
     });
   }

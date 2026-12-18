@@ -40,8 +40,26 @@ Starting the service, like `POST /reset`, restores the data and empties `actions
 
 ## Tests
 
-They cover the sample calls, every caller against every student, each finding and limit above, wrong but well-formed values, and 1,500 random calls. Removing the access check, the notice rule, the hours rule or the newest-FAQ rule, or leaking internal notes, makes them fail.
+`npm test` runs 178 tests over real HTTP calls. Each file answers one question:
+
+| File | Tests | Question it answers |
+|---|---|---|
+| `samples` | 8 | Do we return exactly what `sample_calls.json` expects? |
+| `access` | 9 | Can anyone see or change a student who is not theirs? Tries all 33 callers on all 15 students with the three read tools (1,485 calls). |
+| `read-tools` | 35 | Is the messy data above cleaned and shown correctly? |
+| `actions` | 24 | Do actions follow the rules, get logged, and show up in later calls? |
+| `wrong-values` | 27 | Are values that look valid but make no sense refused, such as yesterday, 3 AM or 2099? |
+| `faq-search` | 59 | Does a question find the right FAQ, and find nothing when no FAQ covers it? |
+| `protocol` | 13 | Do broken requests and 1,500 random calls always get a proper error, never a crash? |
+| `log-failure` | 3 | If the action log cannot be written, does everything stay unchanged? |
+
+To check that the tests catch real mistakes, I broke the code in five ways: no access check, no notice rule, no opening hour, old FAQs returned, internal notes leaked. Each time, at least one test failed.
 
 ## Not done
 
-No real login (the app supplies identity). Repeated feedback or escalations are not merged, since a second one may be genuine. Workshop clashes are not checked, because the data does not say who attends.
+| Left out | Why |
+|---|---|
+| Login | The brief says `caller_id` and `role` arrive already authenticated from the app. |
+| Keeping changes after a restart | Data lives in memory, so a restart is a clean state. A real product would need a database. |
+| Blocking repeated feedback or escalations | A second one may be genuine, and losing a real complaint is worse than storing it twice. |
+| Checking clashes with workshops | The data does not say which students attend them. |

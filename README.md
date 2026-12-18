@@ -40,7 +40,7 @@ Starting the service, like `POST /reset`, restores the data and empties `actions
 
 ## Tests
 
-`npm test` runs 178 tests over real HTTP calls. Each file answers one question:
+`npm test` runs 182 tests over real HTTP calls. Each file answers one question:
 
 | File | Tests | Question it answers |
 |---|---|---|
@@ -49,8 +49,8 @@ Starting the service, like `POST /reset`, restores the data and empties `actions
 | `read-tools` | 35 | Is the messy data above cleaned and shown correctly? |
 | `actions` | 24 | Do actions follow the rules, get logged, and show up in later calls? |
 | `wrong-values` | 27 | Are values that look valid but make no sense refused, such as yesterday, 3 AM or 2099? |
-| `faq-search` | 59 | Does a question find the right FAQ, and find nothing when no FAQ covers it? |
-| `protocol` | 13 | Do broken requests and 1,500 random calls always get a proper error, never a crash? |
+| `faq-search` | 62 | Does a question find the right FAQ, and find nothing when no FAQ covers it? |
+| `protocol` | 14 | Do broken requests and 1,500 random calls always get a proper error, never a crash? |
 | `log-failure` | 3 | If the action log cannot be written, does everything stay unchanged? |
 
 To check that the tests catch real mistakes, I broke the code in five ways: no access check, no notice rule, no opening hour, old FAQs returned, internal notes leaked. Each time, at least one test failed.

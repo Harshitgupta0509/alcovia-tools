@@ -17,6 +17,13 @@ describe("GET /tools", () => {
       expect(tool.input_schema.additionalProperties).toBe(false);
     }
   });
+  it("every tool that takes a student_id explains the errors a missing or wrong one can give", async () => {
+    const tools = (await request(t.app).get("/tools")).body.tools.filter((x: any) => x.input_schema.properties.student_id);
+    expect(tools).toHaveLength(5);
+    for (const tool of tools) {
+      for (const code of ["forbidden", "not_found", "needs_clarification"]) expect(tool.description, `${tool.name} ${code}`).toContain(code);
+    }
+  });
   it("action tools say they are actions; error meanings are described", async () => {
     const tools = (await request(t.app).get("/tools")).body.tools;
     for (const n of ["reschedule_session", "escalate_to_coach", "log_feedback"]) {

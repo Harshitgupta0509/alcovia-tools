@@ -10,7 +10,8 @@ export const getRoadmap: Tool = {
     "'updated_at' is when the roadmap was last edited: if it is old, also call get_progress, because a newer coach note may " +
     "contradict a milestone's status; if so, tell the user both rather than picking one. " +
     "Get student_id from list_students if you do not know it. " +
-    "not_found means the student has no roadmap yet, so do not guess its contents. " +
+    "not_found = no student has that id, or the student has no roadmap yet (the message says which); do not guess its contents. " +
+    "needs_clarification = student_id is missing and the caller has several students, so ask which one. " +
     "forbidden means the caller is not linked to that student.",
   inputSchema: {
     type: "object",

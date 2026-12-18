@@ -7,7 +7,8 @@ export const logFeedback: Tool = {
     "ACTION: records feedback or a complaint about the programme from the user, about a student (e.g. 'the workshop was too " +
     "fast'). It is only stored for the team to read; it does not notify the coach (use escalate_to_coach when someone must act). " +
     "Pass the user's own words in 'text'. Get student_id from list_students if you do not know it. " +
-    "Returns the feedback_id. forbidden = caller not linked to that student; invalid_request = text empty or too long.",
+    "Returns the feedback_id. forbidden = caller not linked to that student; invalid_request = text empty or too long. " +
+    "not_found = no student has that id. needs_clarification = student_id is missing and the caller has several students, so ask which one.",
   inputSchema: {
     type: "object",
     properties: {

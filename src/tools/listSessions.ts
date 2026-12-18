@@ -10,7 +10,8 @@ export const listSessions: Tool = {
     "Use it for 'when is the next session?' and to find the session_id needed by reschedule_session. " +
     "Each session has session_id, mentor_name, start (IST), duration_min, status and 'summary' " +
     "(a note written for the family, or null). Get student_id from list_students if you do not know it. " +
-    "forbidden means the caller is not linked to that student.",
+    "forbidden = the caller is not linked to that student; not_found = no student has that id; " +
+    "needs_clarification = student_id is missing and the caller has several students, so ask which one.",
   inputSchema: {
     type: "object",
     properties: {

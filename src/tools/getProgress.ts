@@ -16,7 +16,8 @@ export const getProgress: Tool = {
     "(YYYY-MM-DD, both inclusive) limit the date range; omit both for everything. An empty list means no notes in " +
     "that range, which is a valid answer, not an error. Use it for 'how is my child doing lately?'. " +
     "Get student_id from list_students if you do not know it. " +
-    "invalid_request: a date is not real or 'from' is after 'to'. forbidden: the caller is not linked to that student.",
+    "invalid_request: a date is not real or 'from' is after 'to'. forbidden: the caller is not linked to that student. " +
+    "not_found = no student has that id. needs_clarification = student_id is missing and the caller has several students, so ask which one.",
   inputSchema: {
     type: "object",
     properties: {

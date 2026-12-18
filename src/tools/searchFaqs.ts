@@ -9,13 +9,15 @@ const ANSWER_MATCH_VALUE = 0.8;
 const STOP = new Set(
   ("a an the is are was were be been do does did i my me we our us you your it its he she his her they their to of for in on at and or if " +
     "can could would should will how what when where who why which there this that with about any get got have has had during " +
-    "please tell know want need like hi hello thanks thank much many also just next all some offer give provide see explain " +
+    "please tell know want need needed like hi hello thanks thank much many also just next all some offer give provide see explain " +
     "by as from after before not end happen period minimum maximum old current latest full policy rule limit meaning mean detail info information work time timing " +
     "tuesday wednesday thursday friday sunday today tomorrow").split(" "),
 );
 
 const SYNONYMS: [RegExp, string][] = [
   [/\bmoney back\b|\breimburs\w*/g, "refund"],
+  [/\bfees? refund\b|\brefund (of )?(the |my |our )?fees?\b/g, "refund"],
+  [/\bchange (a |the |my |our )?sessions?\b/g, "reschedule"],
   [/\bchange (the |my |our )?(time|timing|date|day|slot)\b|\b(move|postpone|rebook|shift)\b/g, "reschedule"],
   [/\bto (another|a different|a new) (day|time|date|slot)\b/g, "reschedule"],
   [/\b(join|joined|joining)\b/g, "start"],
@@ -28,7 +30,7 @@ const SYNONYMS: [RegExp, string][] = [
   [/\b(reach|talk to|speak to)\b/g, "contact"],
   [/\binstall\b/g, "download"],
   [/\bprivacy\b/g, "data protected"],
-  [/\b(safe|secure|protection)\b/g, "protected"],
+  [/\b(safe|secure|private|protection)\b/g, "protected"],
   [/\b(absent|skip|skipped)\b/g, "miss"],
   [/\b(pay|paying|paid)\b/g, "payment"],
   [/\binstallments?\b/g, "instalment"],

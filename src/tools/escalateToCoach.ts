@@ -9,7 +9,8 @@ export const escalateToCoach: Tool = {
     "recorded for the coach. Call it only when the user wants this raised, or when you cannot help. 'reason' is a short label " +
     "(e.g. 'mentor_change'); 'summary' is a clear description of the situation for the coach, written so the coach need not ask " +
     "again. Get student_id from list_students if you do not know it. Returns the new task with its coach_id. " +
-    "forbidden = caller not linked to that student; invalid_request = reason or summary empty or too long.",
+    "forbidden = caller not linked to that student; invalid_request = reason or summary empty or too long. " +
+    "not_found = no student has that id. needs_clarification = student_id is missing and the caller has several students, so ask which one.",
   inputSchema: {
     type: "object",
     properties: {
